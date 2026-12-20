@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Command Center — Daylight Workspace</title>
+    <title>BharatTender AI — Autonomous MSME & Govt Opportunity Intelligence</title>
+    <meta name="description" content="24/7 AI-powered Indian government tenders, GeM procurement summaries, and MSME eligibility checklists updated automatically every day.">
     <style>
         :root {
             --bg: #f4f5f7;
@@ -23,213 +24,202 @@
             background-color: var(--bg);
             color: var(--text-main);
             margin: 0;
-            padding: 32px 20px;
+            padding: 0;
             line-height: 1.5;
         }
-        .wrapper {
-            max-width: 960px;
-            margin: 0 auto;
-        }
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 20px;
+        .navbar {
+            background: var(--surface);
             border-bottom: 1px solid var(--border);
-            margin-bottom: 26px;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .logo-dot {
-            width: 11px;
-            height: 11px;
-            background: var(--accent);
-            border-radius: 50%;
-        }
-        .brand h1 {
-            font-size: 19px;
-            font-weight: 600;
-            margin: 0;
-            letter-spacing: -0.02em;
-            color: var(--text-main);
-        }
-        .badge {
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--accent);
-            background: var(--accent-light);
-            border: 1px solid #ccfbf1;
-            padding: 5px 12px;
-            border-radius: 999px;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 20px;
-        }
-        @media (max-width: 768px) {
-            .grid { grid-template-columns: 1fr; }
-        }
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 22px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-        }
-        .card-header {
+            padding: 14px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
-        }
-        .card h2 {
-            font-size: 13px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            margin: 0;
-        }
-        textarea {
-            width: 100%;
-            height: 220px;
-            background: var(--surface-soft);
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 14px;
-            font-family: inherit;
-            font-size: 14px;
-            resize: vertical;
-            outline: none;
-            transition: border-color 0.2s, background 0.2s;
-        }
-        textarea:focus {
-            background: #ffffff;
-            border-color: var(--accent);
-        }
-        .btn {
-            background: var(--accent);
-            color: #ffffff;
-            border: none;
-            padding: 9px 16px;
-            border-radius: 7px;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.15s;
-        }
-        .btn:hover { background: var(--accent-hover); }
-        .btn-ghost {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-        }
-        .btn-ghost:hover { background: var(--surface-soft); }
-        .actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-top: 12px;
-        }
-        .status {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--success);
-        }
-        .task-row {
-            display: flex;
-            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            flex-wrap: wrap;
             gap: 10px;
-            padding: 10px 12px;
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            margin-bottom: 8px;
-            font-size: 14px;
-            cursor: pointer;
         }
-        .task-row:hover {
-            border-color: #cbd5e1;
-        }
-        .task-row input {
-            accent-color: var(--accent);
-            width: 16px;
-            height: 16px;
-            cursor: pointer;
-        }
-        .prompt-box {
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 12px;
-            font-size: 13px;
-            color: var(--text-main);
-            margin-bottom: 10px;
-        }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+        .dot { width: 10px; height: 10px; background: var(--success); border-radius: 50%; box-shadow: 0 0 8px var(--success); }
+        .nav-tabs { display: flex; gap: 8px; }
+        .tab-btn { padding: 8px 14px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-main); font-size: 13px; font-weight: 600; cursor: pointer; }
+        .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .container { max-width: 1020px; margin: 28px auto; padding: 0 20px; }
+        .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 26px; margin-bottom: 24px; }
+        .hero h1 { margin: 0 0 8px; font-size: 23px; }
+        .hero p { margin: 0; color: var(--text-muted); font-size: 14px; }
+        .stats-bar { display: flex; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
+        .stat-pill { background: var(--surface-soft); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; }
+        .badge { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-light); border: 1px solid #ccfbf1; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; justify-content: space-between; }
+        .card h3 { margin: 6px 0; font-size: 16px; }
+        .meta { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+        .summary { font-size: 14px; color: #334155; margin-bottom: 14px; }
+        .btn { background: var(--accent); color: #fff; border: none; padding: 9px 14px; border-radius: 7px; font-size: 13px; font-weight: 500; cursor: pointer; }
+        .btn:hover { background: var(--accent-hover); }
+        .btn-outline { background: var(--surface); color: var(--text-main); border: 1px solid var(--border); padding: 8px 12px; border-radius: 7px; font-size: 13px; cursor: pointer; margin-left: 6px; }
+        .explain-box { display: none; margin-top: 12px; padding: 12px; background: var(--surface-soft); border-left: 3px solid var(--accent); border-radius: 6px; font-size: 13px; color: var(--text-main); white-space: pre-line; }
+        textarea { width: 100%; height: 150px; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-soft); font-family: inherit; font-size: 14px; margin: 10px 0; }
+        .hidden { display: none; }
+        .lesson-row { padding: 12px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 14px; }
     </style>
 </head>
 <body>
-    <div class="wrapper">
-        <div class="topbar">
-            <div class="brand">
-                <div class="logo-dot"></div>
-                <h1>AI Command Center</h1>
-            </div>
-            <div class="badge">Daylight Focus • 60 Min / Day</div>
+    <div class="navbar">
+        <div class="brand"><div class="dot"></div> BharatTender AI</div>
+        <div class="nav-tabs">
+            <button class="tab-btn active" id="btnPublic" onclick="switchView('public')">🌐 Live Opportunities</button>
+            <button class="tab-btn" id="btnBoss" onclick="switchView('boss')">🧠 My AI Learning & Control Room</button>
         </div>
+    </div>
 
+    <div class="container" id="publicView">
+        <div class="hero">
+            <span class="badge">● 24/7 Cloud AI Engine Active • Auto-Updated Daily</span>
+            <h1>Indian Govt Tenders & MSME Opportunities — Simplified in 60 Seconds</h1>
+            <p>Our autonomous AI system analyzes Indian procurement notices, GeM tenders, and MSME exemptions every morning—delivering plain-English eligibility and risk checks.</p>
+            <div class="stats-bar">
+                <div class="stat-pill" id="countPill">📊 AI Reports Built: Loading...</div>
+                <div class="stat-pill" id="lastUpdatedPill">🕒 Last Cloud Run: Checking...</div>
+            </div>
+        </div>
+        <div class="grid" id="opportunityGrid"></div>
+    </div>
+
+    <div class="container hidden" id="bossView">
+        <div class="hero">
+            <span class="badge">Private Founder Mode • Study Anytime</span>
+            <h1>Self-Paced AI Mastery & Autonomous System Log</h1>
+            <p>Your cloud worker runs every morning at 8:00 AM IST even when your laptop is shut down. Come back anytime to inspect how AI solved each opportunity or practice at your own pace.</p>
+        </div>
         <div class="grid">
             <div class="card">
-                <div class="card-header">
-                    <h2>Workspace Scratchpad</h2>
-                    <span style="font-size: 12px; color: var(--text-muted);">Saved in browser</span>
-                </div>
-                <textarea id="myNotes" placeholder="Draft your Outlier explanations, banking exam formulas, or AI prompts here..."></textarea>
-                <div class="actions">
-                    <button class="btn" onclick="saveNotes()">Save Notes</button>
-                    <span id="status" class="status"></span>
+                <div>
+                    <h3>📚 Self-Paced AI Curriculum (Basic → Advanced)</h3>
+                    <p class="meta">Tick modules whenever you have 20 minutes free:</p>
+                    <div class="lesson-row"><input type="checkbox" id="m1" checked onchange="saveProgress()"> <strong>Module 1:</strong> Setting Up AI Saved Info & Rules</div>
+                    <div class="lesson-row"><input type="checkbox" id="m2" checked onchange="saveProgress()"> <strong>Module 2:</strong> Publishing a Live Public Website on GitHub</div>
+                    <div class="lesson-row"><input type="checkbox" id="m3" checked onchange="saveProgress()"> <strong>Module 3:</strong> Connecting a 24/7 Cloud AI Robot (Done!)</div>
+                    <div class="lesson-row"><input type="checkbox" id="m4" onchange="saveProgress()"> <strong>Module 4:</strong> Inspecting AI Reasoning Logs & Adding Paid Checklists</div>
                 </div>
             </div>
-
-            <div style="display: flex; flex-direction: column; gap: 20px;">
-                <div class="card">
-                    <div class="card-header">
-                        <h2>Daily 1-Hour Protocol</h2>
-                    </div>
-                    <label class="task-row"><input type="checkbox"> Check Outlier / Project Queue</label>
-                    <label class="task-row"><input type="checkbox"> Summarize Instructions via AI</label>
-                    <label class="task-row"><input type="checkbox"> Complete 1 High-Accuracy Task</label>
+            <div class="card">
+                <div>
+                    <h3>🧪 Manual AI Simplifier Lab</h3>
+                    <p class="meta">Paste any confusing govt notice, bank rule, or study paragraph to copy an instant extraction prompt:</p>
+                    <textarea id="rawText" placeholder="Paste complex text here..."></textarea>
                 </div>
-
-                <div class="card">
-                    <div class="card-header">
-                        <h2>Quick Prompt Template</h2>
-                    </div>
-                    <div class="prompt-box" id="promptText">Explain this concept in simple, everyday English using 5 numbered steps and 1 practical example:</div>
-                    <button class="btn btn-ghost" onclick="copyPrompt()">Copy Template</button>
-                    <span id="copyStatus" class="status" style="margin-left: 8px;"></span>
+                <div>
+                    <button class="btn" onclick="copySimplifierPrompt()">Copy Smart Prompt</button>
+                    <span id="copyMsg" style="font-size: 13px; color: var(--success); margin-left: 8px;"></span>
                 </div>
             </div>
         </div>
     </div>
-
     <script>
-        document.getElementById('myNotes').value = localStorage.getItem('aiBossNotes') || '';
-        function saveNotes() {
-            localStorage.setItem('aiBossNotes', document.getElementById('myNotes').value);
-            document.getElementById('status').innerText = 'Saved';
-            setTimeout(() => document.getElementById('status').innerText = '', 2000);
+        async function loadOpportunities() {
+            const grid = document.getElementById('opportunityGrid');
+            try {
+                const res = await fetch('data.json?t=' + Date.now());
+                const items = await res.json();
+
+                document.getElementById('countPill').textContent = '📊 AI Reports Built: ' + items.length;
+                document.getElementById('lastUpdatedPill').textContent = items.length > 0 ? '🕒 Latest Update: ' + items[0].date : '🕒 Waiting for first run';
+
+                grid.innerHTML = '';
+                if (!items.length) {
+                    grid.textContent = 'No reports yet. Run your GitHub Action once to populate!';
+                    return;
+                }
+
+                items.forEach(function(item) {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+
+                    const top = document.createElement('div');
+                    const badge = document.createElement('span');
+                    badge.className = 'badge';
+                    badge.textContent = item.category + ' • ' + (item.date || 'New');
+
+                    const h3 = document.createElement('h3');
+                    h3.textContent = item.title;
+
+                    const meta = document.createElement('div');
+                    meta.className = 'meta';
+                    meta.textContent = item.meta;
+
+                    const summary = document.createElement('div');
+                    summary.className = 'summary';
+                    summary.textContent = 'AI Summary: ' + item.summary;
+
+                    top.appendChild(badge);
+                    top.appendChild(h3);
+                    top.appendChild(meta);
+                    top.appendChild(summary);
+
+                    const bottom = document.createElement('div');
+                    const btnPay = document.createElement('button');
+                    btnPay.className = 'btn';
+                    btnPay.textContent = 'Get Full Checklist';
+                    btnPay.onclick = function() {
+                        alert('Full Bid Checklist & Cover Letter Pack — Ready to connect to Gumroad whenever you want to monetize!');
+                    };
+
+                    const btnExp = document.createElement('button');
+                    btnExp.className = 'btn-outline';
+                    btnExp.textContent = 'How AI Solved This';
+
+                    const expBox = document.createElement('div');
+                    expBox.className = 'explain-box';
+                    expBox.textContent = 'AI Reasoning Log:\n' + item.reasoning;
+
+                    btnExp.onclick = function() {
+                        expBox.style.display = expBox.style.display === 'block' ? 'none' : 'block';
+                    };
+
+                    bottom.appendChild(btnPay);
+                    bottom.appendChild(btnExp);
+                    bottom.appendChild(expBox);
+
+                    card.appendChild(top);
+                    card.appendChild(bottom);
+                    grid.appendChild(card);
+                });
+            } catch (e) {
+                grid.textContent = 'Could not load data.json yet. Refresh in 30 seconds.';
+            }
         }
-        function copyPrompt() {
-            navigator.clipboard.writeText(document.getElementById('promptText').innerText);
-            document.getElementById('copyStatus').innerText = 'Copied';
-            setTimeout(() => document.getElementById('copyStatus').innerText = '', 2000);
+
+        function switchView(view) {
+            document.getElementById('publicView').classList.toggle('hidden', view !== 'public');
+            document.getElementById('bossView').classList.toggle('hidden', view !== 'boss');
+            document.getElementById('btnPublic').classList.toggle('active', view === 'public');
+            document.getElementById('btnBoss').classList.toggle('active', view === 'boss');
         }
+
+        function saveProgress() {
+            ['m1', 'm2', 'm3', 'm4'].forEach(function(id) {
+                localStorage.setItem('bharat_' + id, document.getElementById(id).checked);
+            });
+        }
+
+        ['m1', 'm2', 'm3', 'm4'].forEach(function(id) {
+            const saved = localStorage.getItem('bharat_' + id);
+            if (saved !== null) document.getElementById(id).checked = saved === 'true';
+        });
+
+        function copySimplifierPrompt() {
+            const txt = document.getElementById('rawText').value.trim();
+            if (!txt) { alert('Paste some text in the box first!'); return; }
+            const prompt = 'Act as an expert Indian MSME & Government Tender Analyst. Read the text below and extract: 1) Plain-English Summary (3 lines), 2) Who is Eligible, 3) Hidden Risks or Penalties, and 4) Step-by-Step How You Derived This:\n\n"' + txt + '"';
+            navigator.clipboard.writeText(prompt);
+            document.getElementById('copyMsg').textContent = '✔ Copied!';
+            setTimeout(function() { document.getElementById('copyMsg').textContent = ''; }, 3000);
+        }
+
+        loadOpportunities();
     </script>
 </body>
 </html>
