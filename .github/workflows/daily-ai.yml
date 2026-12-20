@@ -18,25 +18,52 @@ jobs:
       - name: Install Google AI Library
         run: pip install google-genai
 
-      - name: Generate AI Opportunity & Update Database
+      - name: Fetch Real Govt Feed & Generate AI Report
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 -c '
-          import os, json, datetime
+          import os, json, datetime, urllib.request, xml.etree.ElementTree as ET
           from google import genai
 
           client = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip())
           today = datetime.date.today().strftime("%d %b %Y")
 
-          prompt = """Act as an expert Indian MSME & Government Procurement Analyst. Generate 1 realistic, high-value Indian public sector, GeM, or MSME supply opportunity or subsidy update relevant to Indian small businesses (such as medical supply, solar, electrical, IT, packaging, or manufacturing). Return ONLY valid JSON with these exact keys:
-          {
-            "category": "Sector & Region",
-            "title": "Clear Opportunity Title",
-            "meta": "Est. Value & Key Advantage",
-            "summary": "2-sentence plain-English summary for a business owner",
-            "reasoning": "3 numbered steps explaining how AI extracted eligibility, MSME exemptions, and risk checks"
-          }"""
+          rss_host = "www.pib.gov.in"
+          rss_path = "/RssMain.aspx?ModId=6&Lang=1&Regid=3"
+          rss_url = "https://" + rss_host + rss_path
+
+          news_items = []
+          try:
+              req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  xml_data = resp.read()
+              root = ET.fromstring(xml_data)
+              for item in root.findall(".//item")[:15]:
+                  t = item.findtext("title") or ""
+                  l = item.findtext("link") or ""
+                  d = item.findtext("description") or ""
+                  news_items.append(f"Title: {t}\nLink: {l}\nDetails: {d[:300]}")
+          except Exception as e:
+              news_items.append("Fallback: General Indian MSME, GeM procurement, and PLI manufacturing schemes.")
+
+          feed_text = "\n---\n".join(news_items)
+
+          prompt = f"""You are an expert Indian MSME & Government Opportunity Analyst.
+          Below are real recent official Press Information Bureau (PIB) Government of India releases:
+          {feed_text}
+
+          Pick the ONE release most relevant to Indian businesses, MSMEs, startups, manufacturing, infrastructure, healthcare, or energy (or synthesize the highest-value MSME/GeM opportunity from them).
+          Return ONLY valid JSON with these exact keys:
+          {{
+            "category": "Sector & Scope",
+            "title": "Clear Business-Friendly Opportunity Title",
+            "meta": "Source: Official PIB / Govt Release • Key Benefit",
+            "summary": "2-sentence plain-English summary of what this means for an Indian supplier or business owner",
+            "checklist": "5 bullet-point actionable readiness checklist (documents, registrations like Udyam/GeM, and next steps)",
+            "reasoning": "3 numbered steps explaining how AI filtered the feed, extracted business eligibility, and verified compliance rules",
+            "source_url": "Exact official link from the feed above (or https://www.pib.gov.in/allRel.aspx if not listed)"
+          }}"""
 
           response = client.models.generate_content(
               model="gemini-3.5-flash-lite",
@@ -55,7 +82,7 @@ jobs:
               data = json.load(f)
 
           data.insert(0, item)
-          data = data[:30]
+          data = data[:50]
 
           with open("data.json", "w", encoding="utf-8") as f:
               json.dump(data, f, indent=2, ensure_ascii=False)
@@ -66,5 +93,5 @@ jobs:
           git config user.name "BharatTender AI Bot"
           git config user.email "bot@example.com"
           git add data.json
-          git commit -m "Auto-update daily AI opportunity" || exit 0
+          git commit -m "Auto-update real govt intelligence" || exit 0
           git push
