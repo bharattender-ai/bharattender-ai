@@ -1,0 +1,67 @@
+name: 24/7 Autonomous AI Worker
+
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-intelligence:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate AI Opportunity & Update Database
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 -c '
+          import os, json, urllib.request, datetime
+
+          api_key = os.environ["GEMINI_API_KEY"]
+          url = f"https://googleapis.com{api_key}"
+          today = datetime.date.today().strftime("%d %b %Y")
+
+          prompt = """Act as an expert Indian MSME & Government Procurement Analyst. Generate 1 realistic, high-value Indian public sector / GeM / MSME supply opportunity or subsidy update relevant to Indian small businesses (e.g., medical supply, solar, electrical, IT, packaging, or manufacturing). Return ONLY valid JSON with these exact keys:
+          {
+            "category": "Sector & Region",
+            "title": "Clear Opportunity Title",
+            "meta": "Est. Value & Key Advantage",
+            "summary": "2-sentence plain-English summary for a business owner",
+            "reasoning": "3 numbered steps explaining how AI extracted eligibility, MSME exemptions, and risk checks"
+          }"""
+
+          payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+          req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+          with urllib.request.urlopen(req) as resp:
+              res = json.loads(resp.read().decode("utf-8"))
+
+          raw_text = res["candidates"][0]["content"]["parts"][0]["text"].strip()
+          if raw_text.startswith("```"):
+              raw_text = raw_text.split("```")[1]
+              if raw_text.startswith("json"):
+                  raw_text = raw_text[4:]
+          item = json.loads(raw_text.strip())
+          item["date"] = today
+
+          with open("data.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          data.insert(0, item)
+          data = data[:30]
+
+          with open("data.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2, ensure_ascii=False)
+          '
+
+      - name: Save updated database
+        run: |
+          git config user.name "BharatTender AI Bot"
+          git config user.email "bot@https://github.com"
+          git add data.json
+          git commit -m "Auto-update daily AI opportunity" || exit 0
+          git push
