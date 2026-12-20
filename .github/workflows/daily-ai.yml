@@ -96,13 +96,21 @@ jobs:
               filename = f"{iso_date}-{idx+1}-{slug_base}.html"
               item["page_url"] = f"reports/{filename}"
 
+              p_title = item["title"]
+              p_cat = item["category"]
+              p_meta = item["meta"]
+              p_sum = item["summary"]
+              p_guide = item.get("detailed_guide", p_sum)
+              p_check = item["checklist"]
+              p_src = item["source_url"]
+
               page_html = f"""<!DOCTYPE html>
           <html lang="en">
           <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>{item["title"]} | BharatTender AI</title>
-            <meta name="description" content="{item["summary"]}">
+            <title>{p_title} | BharatTender AI</title>
+            <meta name="description" content="{p_sum}">
             <style>
               body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f5f7; color: #0f172a; margin: 0; padding: 24px 16px; line-height: 1.65; }}
               .wrap {{ max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 30px; }}
@@ -117,13 +125,13 @@ jobs:
           <body>
             <div class="wrap">
               <a class="back" href="../index.html">← Back to All Live MSME & Govt Opportunities</a><br>
-              <span class="badge">{item["category"]} • {today}</span>
-              <h1>{item["title"]}</h1>
-              <div class="meta">{item["meta"]}</div>
-              <p><strong>Executive Summary:</strong> {item["summary"]}</p>
-              <div class="box"><strong>Detailed Guide for Indian Suppliers:</strong>\n\n{item.get("detailed_guide", item["summary"])}</div>
-              <div class="box"><strong>5-Point Bid & Compliance Readiness Checklist:</strong>\n\n{item["checklist"]}</div>
-              <a class="btn" href="{item["source_url"]}" target="_blank" rel="noopener noreferrer">Verify Official Govt Notice ↗</a>
+              <span class="badge">{p_cat} • {today}</span>
+              <h1>{p_title}</h1>
+              <div class="meta">{p_meta}</div>
+              <p><strong>Executive Summary:</strong> {p_sum}</p>
+              <div class="box"><strong>Detailed Guide for Indian Suppliers:</strong>\n\n{p_guide}</div>
+              <div class="box"><strong>5-Point Bid & Compliance Readiness Checklist:</strong>\n\n{p_check}</div>
+              <a class="btn" href="{p_src}" target="_blank" rel="noopener noreferrer">Verify Official Govt Notice ↗</a>
             </div>
           </body>
           </html>"""
@@ -142,11 +150,13 @@ jobs:
 
           urls = [f"  <url><loc>{site_base}/</loc><lastmod>{iso_date}</lastmod><priority>1.0</priority></url>"]
           for d_item in data:
-              if d_item.get("page_url"):
+              if "page_url" in d_item:
+                  p_url = d_item["page_url"]
                   d_mod = d_item.get("iso_date", iso_date)
-                  urls.append(f"  <url><loc>{site_base}/{d_item[\"page_url\"]}</loc><lastmod>{d_mod}</lastmod><priority>0.8</priority></url>")
+                  urls.append(f"  <url><loc>{site_base}/{p_url}</loc><lastmod>{d_mod}</lastmod><priority>0.8</priority></url>")
 
-          sitemap_xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://sitemaps.org\">\n" + "\n".join(urls) + "\n</urlset>"
+          s_ns = "http://sitemaps.org"
+          sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="{s_ns}">\n""" + "\n".join(urls) + "\n</urlset>"
           with open("sitemap.xml", "w", encoding="utf-8") as sf:
               sf.write(sitemap_xml)
 
