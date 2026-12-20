@@ -15,21 +15,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install Google AI Library
+        run: pip install google-genai
+
       - name: Generate AI Opportunity & Update Database
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 -c '
-          import os, json, urllib.request, urllib.error, datetime
+          import os, json, datetime
+          from google import genai
 
-          api_key = os.environ["GEMINI_API_KEY"].strip()
-          p1 = "https://" + "generativelanguage."
-          p2 = "https://googleapis.com"
-          p3 = "gemini-2.5-flash:generateContent?key=" + api_key
-          url = p1 + p2 + p3
+          client = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip())
           today = datetime.date.today().strftime("%d %b %Y")
 
-          prompt = """Act as an expert Indian MSME & Government Procurement Analyst. Generate 1 realistic, high-value Indian public sector / GeM / MSME supply opportunity or subsidy update relevant to Indian small businesses (e.g., medical supply, solar, electrical, IT, packaging, or manufacturing). Return ONLY valid JSON with these exact keys:
+          prompt = """Act as an expert Indian MSME and Government Procurement Analyst. Generate 1 realistic, high-value Indian public sector, GeM, or MSME supply opportunity or subsidy update relevant to Indian small businesses (such as medical supply, solar, electrical, IT, packaging, or manufacturing). Return ONLY valid JSON with these exact keys:
           {
             "category": "Sector & Region",
             "title": "Clear Opportunity Title",
@@ -38,17 +38,12 @@ jobs:
             "reasoning": "3 numbered steps explaining how AI extracted eligibility, MSME exemptions, and risk checks"
           }"""
 
-          payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
-          req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+          response = client.models.generate_content(
+              model="gemini-2.5-flash",
+              contents=prompt,
+          )
 
-          try:
-              with urllib.request.urlopen(req) as resp:
-                  res = json.loads(resp.read().decode("utf-8"))
-          except urllib.error.HTTPError as e:
-              print("HTTP ERROR:", e.code, e.read().decode("utf-8"))
-              raise
-
-          raw_text = res["candidates"][0]["content"]["parts"][0]["text"].strip()
+          raw_text = response.text.strip()
           if raw_text.startswith("```"):
               raw_text = raw_text.split("```")[1]
               if raw_text.startswith("json"):
@@ -69,7 +64,7 @@ jobs:
       - name: Save updated database
         run: |
           git config user.name "BharatTender AI Bot"
-          git config user.email "bot@https://github.com"
+          git config user.email "bot@example.com"
           git add data.json
           git commit -m "Auto-update daily AI opportunity" || exit 0
           git push
