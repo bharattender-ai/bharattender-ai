@@ -18,7 +18,7 @@ jobs:
       - name: Install Google AI Library
         run: pip install google-genai
 
-      - name: Fetch Real Govt Feed & Generate AI Report
+      - name: Fetch Real Govt Feed & Generate 3 AI Reports
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -39,31 +39,34 @@ jobs:
               with urllib.request.urlopen(req, timeout=20) as resp:
                   xml_data = resp.read()
               root = ET.fromstring(xml_data)
-              for item in root.findall(".//item")[:15]:
+              for item in root.findall(".//item")[:20]:
                   t = item.findtext("title") or ""
                   l = item.findtext("link") or ""
                   d = item.findtext("description") or ""
                   news_items.append(f"Title: {t}\nLink: {l}\nDetails: {d[:300]}")
           except Exception as e:
-              news_items.append("Fallback: General Indian MSME, GeM procurement, and PLI manufacturing schemes.")
+              news_items.append("Fallback: Indian MSME Udyam benefits, GeM procurement exemptions, and PLI manufacturing schemes.")
 
           feed_text = "\n---\n".join(news_items)
 
-          prompt = f"""You are an expert Indian MSME & Government Opportunity Analyst.
-          Below are real recent official Press Information Bureau (PIB) Government of India releases:
+          prompt = f"""You are an expert Indian MSME & Government Procurement Analyst.
+          Below are recent official Press Information Bureau (PIB) Government of India releases:
           {feed_text}
 
-          Pick the ONE release most relevant to Indian businesses, MSMEs, startups, manufacturing, infrastructure, healthcare, or energy (or synthesize the highest-value MSME/GeM opportunity from them).
-          Return ONLY valid JSON with these exact keys:
-          {{
-            "category": "Sector & Scope",
-            "title": "Clear Business-Friendly Opportunity Title",
-            "meta": "Source: Official PIB / Govt Release • Key Benefit",
-            "summary": "2-sentence plain-English summary of what this means for an Indian supplier or business owner",
-            "checklist": "5 bullet-point actionable readiness checklist (documents, registrations like Udyam/GeM, and next steps)",
-            "reasoning": "3 numbered steps explaining how AI filtered the feed, extracted business eligibility, and verified compliance rules",
-            "source_url": "Exact official link from the feed above (or https://www.pib.gov.in/allRel.aspx if not listed)"
-          }}"""
+          Create a JSON array of 3 DISTINCT, high-value opportunities or MSME policy/tender intelligence briefs covering different sectors (such as Manufacturing, Solar/Energy, Healthcare/Pharma, Infrastructure, or IT/Supply Chain) inspired by the feed above and Indian GeM/MSME rules.
+          Return ONLY a valid JSON list of 3 objects with these exact keys:
+          [
+            {{
+              "sector_tag": "Manufacturing",
+              "category": "Manufacturing & GeM • PAN-India",
+              "title": "Clear Business-Friendly Opportunity Title",
+              "meta": "Est. Value / Benefit • MSME Preference",
+              "summary": "2-sentence plain-English summary for an Indian supplier or factory owner",
+              "checklist": "1. Valid Udyam MSME Certificate\\n2. GST & PAN Compliance\\n3. GeM Seller Profile & OEM Authorization\\n4. Past 2-Year Supply Order Copies\\n5. EMD Exemption Declaration Letter",
+              "reasoning": "1. Filtered official govt notice for MSME applicability.\\n2. Verified EMD & turnover relaxation clauses.\\n3. Built step-by-step compliance checklist.",
+              "source_url": "Exact official link from feed above or https://pib.gov.in"
+            }}
+          ]"""
 
           response = client.models.generate_content(
               model="gemini-3.5-flash-lite",
@@ -75,14 +78,15 @@ jobs:
               raw_text = raw_text.split("```")[1]
               if raw_text.startswith("json"):
                   raw_text = raw_text[4:]
-          item = json.loads(raw_text.strip())
-          item["date"] = today
+          new_items = json.loads(raw_text.strip())
+          for item in new_items:
+              item["date"] = today
 
           with open("data.json", "r", encoding="utf-8") as f:
               data = json.load(f)
 
-          data.insert(0, item)
-          data = data[:50]
+          data = new_items + data
+          data = data[:60]
 
           with open("data.json", "w", encoding="utf-8") as f:
               json.dump(data, f, indent=2, ensure_ascii=False)
@@ -93,5 +97,5 @@ jobs:
           git config user.name "BharatTender AI Bot"
           git config user.email "bot@example.com"
           git add data.json
-          git commit -m "Auto-update real govt intelligence" || exit 0
+          git commit -m "Auto-update 3 daily AI opportunities" || exit 0
           git push
