@@ -29,7 +29,7 @@ jobs:
           client = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip())
           today = datetime.date.today().strftime("%d %b %Y")
 
-          prompt = """Act as an expert Indian MSME and Government Procurement Analyst. Generate 1 realistic, high-value Indian public sector, GeM, or MSME supply opportunity or subsidy update relevant to Indian small businesses (such as medical supply, solar, electrical, IT, packaging, or manufacturing). Return ONLY valid JSON with these exact keys:
+          prompt = """Act as an expert Indian MSME & Government Procurement Analyst. Generate 1 realistic, high-value Indian public sector, GeM, or MSME supply opportunity or subsidy update relevant to Indian small businesses (such as medical supply, solar, electrical, IT, packaging, or manufacturing). Return ONLY valid JSON with these exact keys:
           {
             "category": "Sector & Region",
             "title": "Clear Opportunity Title",
@@ -39,7 +39,7 @@ jobs:
           }"""
 
           response = client.models.generate_content(
-              model="gemini-2.5-flash",
+              model="gemini-3.5-flash-lite",
               contents=prompt,
           )
 
