@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Command Center — Daylight Workspace</title>
+    <style>
+        :root {
+            --bg: #f4f5f7;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent: #0f766e;
+            --accent-hover: #115e59;
+            --accent-light: #f0fdfa;
+            --success: #059669;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 32px 20px;
+            line-height: 1.5;
+        }
+        .wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 26px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-dot {
+            width: 11px;
+            height: 11px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        .brand h1 {
+            font-size: 19px;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+        .badge {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent);
+            background: var(--accent-light);
+            border: 1px solid #ccfbf1;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .card h2 {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        textarea {
+            width: 100%;
+            height: 220px;
+            background: var(--surface-soft);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        textarea:focus {
+            background: #ffffff;
+            border-color: var(--accent);
+        }
+        .btn {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn:hover { background: var(--accent-hover); }
+        .btn-ghost {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .btn-ghost:hover { background: var(--surface-soft); }
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .status {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--success);
+        }
+        .task-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .task-row:hover {
+            border-color: #cbd5e1;
+        }
+        .task-row input {
+            accent-color: var(--accent);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        .prompt-box {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 13px;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="topbar">
+            <div class="brand">
+                <div class="logo-dot"></div>
+                <h1>AI Command Center</h1>
+            </div>
+            <div class="badge">Daylight Focus • 60 Min / Day</div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Workspace Scratchpad</h2>
+                    <span style="font-size: 12px; color: var(--text-muted);">Saved in browser</span>
+                </div>
+                <textarea id="myNotes" placeholder="Draft your Outlier explanations, banking exam formulas, or AI prompts here..."></textarea>
+                <div class="actions">
+                    <button class="btn" onclick="saveNotes()">Save Notes</button>
+                    <span id="status" class="status"></span>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Daily 1-Hour Protocol</h2>
+                    </div>
+                    <label class="task-row"><input type="checkbox"> Check Outlier / Project Queue</label>
+                    <label class="task-row"><input type="checkbox"> Summarize Instructions via AI</label>
+                    <label class="task-row"><input type="checkbox"> Complete 1 High-Accuracy Task</label>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Quick Prompt Template</h2>
+                    </div>
+                    <div class="prompt-box" id="promptText">Explain this concept in simple, everyday English using 5 numbered steps and 1 practical example:</div>
+                    <button class="btn btn-ghost" onclick="copyPrompt()">Copy Template</button>
+                    <span id="copyStatus" class="status" style="margin-left: 8px;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('myNotes').value = localStorage.getItem('aiBossNotes') || '';
+        function saveNotes() {
+            localStorage.setItem('aiBossNotes', document.getElementById('myNotes').value);
+            document.getElementById('status').innerText = 'Saved';
+            setTimeout(() => document.getElementById('status').innerText = '', 2000);
+        }
+        function copyPrompt() {
+            navigator.clipboard.writeText(document.getElementById('promptText').innerText);
+            document.getElementById('copyStatus').innerText = 'Copied';
+            setTimeout(() => document.getElementById('copyStatus').innerText = '', 2000);
+        }
+    </script>
+</body>
+</html>
