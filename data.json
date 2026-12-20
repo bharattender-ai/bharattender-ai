@@ -1,5 +1,47 @@
 [
   {
+    "sector_tag": "Healthcare/Pharma",
+    "category": "Pharma & Public Procurement • PAN-India",
+    "title": "Government Push for Global Pharma Powerhouse: Opportunities for Indian MSMEs in API Supply & Health Innovation",
+    "meta": "High-Value Government Tenders • MSME Preference",
+    "summary": "As India transitions from 'Pharmacy of the World' to a 'Global Pharma Powerhouse', domestic MSME pharmaceutical manufacturers have massive opportunities to partner in next-generation health innovations and public procurement supply chains. Central health bodies and medical institutions are actively scaling up manufacturing capabilities and anti-narcotics treatment infrastructure.",
+    "detailed_guide": "Eligible entities include registered micro, small, and medium pharmaceutical units, medical device manufacturers, and bulk drug producers holding valid drug licenses and GMP certifications. The government procurement framework extends special exemptions to Udyam-registered MSMEs, including relaxed prior turnover criteria, prior experience requirements, and waiver of Earnest Money Deposit (EMD) under Public Procurement Policy.\n\nSuppliers can leverage Government e-Marketplace (GeM) portals to bid for bulk institutional supply contracts floated by central health ministries, AIIMS, and state health departments. Participating MSMEs must ensure strict adherence to Schedule M guidelines, quality compliance, and timely delivery schedules to qualify for repeat institutional orders and long-term rate contracts.\n\nTo apply, vendors must register on the GeM portal as OEM or reseller, map their pharmaceutical formulations or medical supplies under relevant CPV codes, and actively monitor high-value healthcare tenders. Leveraging MSME-specific benefits during bid submission significantly reduces financial overheads while competing for lucrative government health infrastructure projects.",
+    "checklist": "1. Valid Udyam MSME Certificate\n2. GST & PAN Compliance\n3. GeM Seller Profile & OEM Authorization\n4. Past 2-Year Supply Order Copies\n5. EMD Exemption Declaration Letter",
+    "reasoning": "1. Filtered official govt notice for MSME applicability.\n2. Verified EMD & turnover relaxation clauses.\n3. Built step-by-step compliance checklist.",
+    "source_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2352109",
+    "date": "20 Dec 2026",
+    "iso_date": "2026-12-20",
+    "page_url": "reports/2026-12-20-1-government-push-for-global-pharma-powerhouse-opportunit.html"
+  },
+  {
+    "sector_tag": "Manufacturing",
+    "category": "Defense Manufacturing & GeM • PAN-India",
+    "title": "Indigenous Defense Procurement: MSME Opportunities in Aerospace Training Equipment & Military Supply Chains",
+    "meta": "Defense GeM Tenders • MSME Preference",
+    "summary": "With the continuous induction of indigenous military equipment—such as basic trainer aircraft and defense infrastructure units—Indian MSME component manufacturers and engineering ancillaries have direct avenues to enter high-margin defense supply chains. The Ministry of Defense emphasizes indigenous manufacturing and MSME vendor development programs to boost local defense production.",
+    "detailed_guide": "MSMEs engaged in precision machining, aerospace component manufacturing, electronics, and specialized fabrication are eligible to participate in defense PSU and Ordnance factory tenders. Under the Make in India and defense procurement guidelines, registered MSMEs enjoy substantial preferences such as price preference up to 15% in non-split tenders and exemption from security deposits.\n\nSuppliers must align their production facilities with defense quality standards (like AS9100 for aerospace or ISO certifications) and register on the Defense Procurement Portal as well as the GeM portal. Collaborating as Tier-2 or Tier-1 vendors with primary defense contractors opens sustainable, long-term revenue streams backed by government-backed indigenization policies.\n\nInterested enterprises should register their manufacturing profiles on the MSME Samadhaan and GeM portals, participate in defense vendor outreach programs, and track specific Ministry of Defense procurement notices for aircraft spares, maintenance equipment, and ground support systems.",
+    "checklist": "1. Valid Udyam MSME Certificate\n2. GST & PAN Compliance\n3. GeM Seller Profile & OEM Authorization\n4. Past 2-Year Supply Order Copies\n5. EMD Exemption Declaration Letter",
+    "reasoning": "1. Filtered official govt notice for MSME applicability.\n2. Verified EMD & turnover relaxation clauses.\n3. Built step-by-step compliance checklist.",
+    "source_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2352038",
+    "date": "20 Dec 2026",
+    "iso_date": "2026-12-20",
+    "page_url": "reports/2026-12-20-2-indigenous-defense-procurement-msme-opportunities-in-ae.html"
+  },
+  {
+    "sector_tag": "Infrastructure",
+    "category": "Urban Infrastructure & GIS Mapping • PAN-India",
+    "title": "National Urban Land Administration & GIS Mapping Tenders: IT & Surveying MSME Opportunities",
+    "meta": "Urban Development Tenders • MSME Preference",
+    "summary": "The expansion of urban land administration projects and geospatial mapping across thousands of Urban Local Bodies (ULBs) presents major commercial contracts for tech-enabled MSMEs. GIS mapping, digital land administration, and urban planning solution providers can leverage these large-scale municipal digital transformation initiatives.",
+    "detailed_guide": "Micro and small enterprises specializing in geospatial mapping, IT software development, GIS drone surveying, and urban database management are eligible to bid for state and central municipal corporation contracts. The Public Procurement Policy ensures that MSMEs bidding for government IT and surveying services receive EMD waivers and exemptions on prior turnover requirements, provided they meet technical competence standards.\n\nFirms can secure orders through GeM or direct state urban development department RFPs by demonstrating past execution of mapping or e-governance projects. Consortium bidding is also permitted for smaller tech startups looking to pool resources and tackle extensive municipal data digitization projects.\n\nTo apply, businesses must update their Udyam registration with relevant service sector codes (IT/ITES/Surveying), maintain active GeM vendor credentials, and respond to municipal expression of interest (EoI) and Request for Proposal (RFP) documents floated by urban development bodies.",
+    "checklist": "1. Valid Udyam MSME Certificate\n2. GST & PAN Compliance\n3. GeM Seller Profile & OEM Authorization\n4. Past 2-Year Supply Order Copies\n5. EMD Exemption Declaration Letter",
+    "reasoning": "1. Filtered official govt notice for MSME applicability.\n2. Verified EMD & turnover relaxation clauses.\n3. Built step-by-step compliance checklist.",
+    "source_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2352083",
+    "date": "20 Dec 2026",
+    "iso_date": "2026-12-20",
+    "page_url": "reports/2026-12-20-3-national-urban-land-administration-gis-mapping-tenders-.html"
+  },
+  {
     "sector_tag": "Healthcare & Pharma",
     "category": "Healthcare, Pharma & GeM • PAN-India",
     "title": "Pharma Powerhouse Expansion & Next-Gen Health Innovations Procurement",
