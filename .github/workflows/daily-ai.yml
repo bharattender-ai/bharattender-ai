@@ -18,16 +18,22 @@ jobs:
       - name: Install Google AI Library
         run: pip install google-genai
 
-      - name: Fetch Real Govt Feed & Generate 3 AI Reports
+      - name: Fetch Real Govt Feed & Build SEO Pages + Sitemap
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
         run: |
           python3 -c '
-          import os, json, datetime, urllib.request, xml.etree.ElementTree as ET
+          import os, re, json, datetime, urllib.request, xml.etree.ElementTree as ET
           from google import genai
 
           client = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip())
           today = datetime.date.today().strftime("%d %b %Y")
+          iso_date = datetime.date.today().isoformat()
+          owner = os.environ["REPO_OWNER"].lower()
+          repo = os.environ["REPO_NAME"]
+          site_base = "https://" + owner + ".github.io/" + repo
 
           rss_host = "www.pib.gov.in"
           rss_path = "/RssMain.aspx?ModId=6&Lang=1&Regid=3"
@@ -49,19 +55,20 @@ jobs:
 
           feed_text = "\n---\n".join(news_items)
 
-          prompt = f"""You are an expert Indian MSME & Government Procurement Analyst.
+          prompt = f"""You are an expert Indian MSME & Government Procurement SEO Analyst.
           Below are recent official Press Information Bureau (PIB) Government of India releases:
           {feed_text}
 
-          Create a JSON array of 3 DISTINCT, high-value opportunities or MSME policy/tender intelligence briefs covering different sectors (such as Manufacturing, Solar/Energy, Healthcare/Pharma, Infrastructure, or IT/Supply Chain) inspired by the feed above and Indian GeM/MSME rules.
+          Create a JSON array of 3 DISTINCT, high-search-volume Indian MSME, GeM tender, or government subsidy intelligence briefs across different sectors (e.g., Manufacturing, Solar/Energy, Healthcare/Pharma, Infrastructure, or IT/Supply Chain).
           Return ONLY a valid JSON list of 3 objects with these exact keys:
           [
             {{
               "sector_tag": "Manufacturing",
               "category": "Manufacturing & GeM • PAN-India",
-              "title": "Clear Business-Friendly Opportunity Title",
+              "title": "SEO-Friendly Opportunity Title with Indian Business Keywords",
               "meta": "Est. Value / Benefit • MSME Preference",
-              "summary": "2-sentence plain-English summary for an Indian supplier or factory owner",
+              "summary": "2-sentence plain-English summary for an Indian supplier or business owner",
+              "detailed_guide": "3 detailed paragraphs explaining eligibility, financial/EMD benefits, and how Indian MSMEs can apply",
               "checklist": "1. Valid Udyam MSME Certificate\\n2. GST & PAN Compliance\\n3. GeM Seller Profile & OEM Authorization\\n4. Past 2-Year Supply Order Copies\\n5. EMD Exemption Declaration Letter",
               "reasoning": "1. Filtered official govt notice for MSME applicability.\\n2. Verified EMD & turnover relaxation clauses.\\n3. Built step-by-step compliance checklist.",
               "source_url": "Exact official link from feed above or https://pib.gov.in"
@@ -79,23 +86,79 @@ jobs:
               if raw_text.startswith("json"):
                   raw_text = raw_text[4:]
           new_items = json.loads(raw_text.strip())
-          for item in new_items:
+
+          os.makedirs("reports", exist_ok=True)
+
+          for idx, item in enumerate(new_items):
               item["date"] = today
+              item["iso_date"] = iso_date
+              slug_base = re.sub(r"[^a-z0-9]+", "-", item["title"].lower()).strip("-")[:55]
+              filename = f"{iso_date}-{idx+1}-{slug_base}.html"
+              item["page_url"] = f"reports/{filename}"
+
+              page_html = f"""<!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>{item["title"]} | BharatTender AI</title>
+            <meta name="description" content="{item["summary"]}">
+            <style>
+              body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f5f7; color: #0f172a; margin: 0; padding: 24px 16px; line-height: 1.65; }}
+              .wrap {{ max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 30px; }}
+              .back {{ display: inline-block; color: #0f766e; text-decoration: none; font-weight: 600; font-size: 14px; margin-bottom: 16px; }}
+              .badge {{ display: inline-block; background: #f0fdfa; color: #0f766e; border: 1px solid #ccfbf1; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }}
+              h1 {{ font-size: 24px; margin: 12px 0 8px; line-height: 1.3; }}
+              .meta {{ color: #64748b; font-size: 13px; margin-bottom: 20px; }}
+              .box {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; margin: 18px 0; white-space: pre-line; }}
+              .btn {{ display: inline-block; background: #0f766e; color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; margin-top: 10px; }}
+            </style>
+          </head>
+          <body>
+            <div class="wrap">
+              <a class="back" href="../index.html">← Back to All Live MSME & Govt Opportunities</a><br>
+              <span class="badge">{item["category"]} • {today}</span>
+              <h1>{item["title"]}</h1>
+              <div class="meta">{item["meta"]}</div>
+              <p><strong>Executive Summary:</strong> {item["summary"]}</p>
+              <div class="box"><strong>Detailed Guide for Indian Suppliers:</strong>\n\n{item.get("detailed_guide", item["summary"])}</div>
+              <div class="box"><strong>5-Point Bid & Compliance Readiness Checklist:</strong>\n\n{item["checklist"]}</div>
+              <a class="btn" href="{item["source_url"]}" target="_blank" rel="noopener noreferrer">Verify Official Govt Notice ↗</a>
+            </div>
+          </body>
+          </html>"""
+
+              with open(f"reports/{filename}", "w", encoding="utf-8") as pf:
+                  pf.write(page_html)
 
           with open("data.json", "r", encoding="utf-8") as f:
               data = json.load(f)
 
           data = new_items + data
-          data = data[:60]
+          data = data[:90]
 
           with open("data.json", "w", encoding="utf-8") as f:
               json.dump(data, f, indent=2, ensure_ascii=False)
+
+          urls = [f"  <url><loc>{site_base}/</loc><lastmod>{iso_date}</lastmod><priority>1.0</priority></url>"]
+          for d_item in data:
+              if d_item.get("page_url"):
+                  d_mod = d_item.get("iso_date", iso_date)
+                  urls.append(f"  <url><loc>{site_base}/{d_item[\"page_url\"]}</loc><lastmod>{d_mod}</lastmod><priority>0.8</priority></url>")
+
+          sitemap_xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://sitemaps.org\">\n" + "\n".join(urls) + "\n</urlset>"
+          with open("sitemap.xml", "w", encoding="utf-8") as sf:
+              sf.write(sitemap_xml)
+
+          robots_txt = f"User-agent: *\nAllow: /\nSitemap: {site_base}/sitemap.xml\n"
+          with open("robots.txt", "w", encoding="utf-8") as rf:
+              rf.write(robots_txt)
           '
 
-      - name: Save updated database
+      - name: Save updated database & SEO pages
         run: |
           git config user.name "BharatTender AI Bot"
           git config user.email "bot@example.com"
-          git add data.json
-          git commit -m "Auto-update 3 daily AI opportunities" || exit 0
+          git add data.json reports/ sitemap.xml robots.txt
+          git commit -m "Auto-build 3 SEO pages and update sitemap" || exit 0
           git push
