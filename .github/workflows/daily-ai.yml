@@ -23,7 +23,9 @@ jobs:
           import os, json, urllib.request, datetime
 
           api_key = os.environ["GEMINI_API_KEY"]
-          url = f"https://googleapis.com{api_key}"
+          host = "https://googleapis.com"
+          path = "/v1beta/models/gemini-2.5-flash:generateContent?key=" + api_key
+          url = "https://" + host + path
           today = datetime.date.today().strftime("%d %b %Y")
 
           prompt = """Act as an expert Indian MSME & Government Procurement Analyst. Generate 1 realistic, high-value Indian public sector / GeM / MSME supply opportunity or subsidy update relevant to Indian small businesses (e.g., medical supply, solar, electrical, IT, packaging, or manufacturing). Return ONLY valid JSON with these exact keys:
